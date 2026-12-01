@@ -113,6 +113,7 @@ it('sends started and failed heartbeat events', function (HeartbeatEvent $event,
 })->with([
     [HeartbeatEvent::Started, [], ['event' => 'started']],
     [HeartbeatEvent::Failed, ['exit_code' => 1, 'error' => 'Boom'], ['event' => 'failed', 'exit_code' => 1, 'error' => 'Boom']],
+    [HeartbeatEvent::Skipped, [], ['event' => 'skipped']],
 ])->group('schedule');
 
 it('never throws from a heartbeat', function () {
