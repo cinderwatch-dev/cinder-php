@@ -622,7 +622,7 @@ $tasks = $schedule->sync([
 
 `register($task)` adds or updates one task (`POST /api/v1/schedule/tasks`) and returns it, or `null`. `tasks()` lists the tasks Cinder monitors (`GET /api/v1/schedule`). These three methods throw a `RuntimeException` when Cinder answers with anything other than a `2xx`.
 
-Keys longer than 255 characters are cut off, intervals are at least one minute, and the grace period is never negative.
+Keys longer than 10,000 characters are cut off, intervals are at least one minute, and the grace period is never negative.
 
 Report each run with `heartbeat()`, using the id returned by `sync()`:
 
